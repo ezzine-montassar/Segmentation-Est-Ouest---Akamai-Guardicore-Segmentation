@@ -1,0 +1,10 @@
+flowchart TD
+    E1["1. Cartographier<br/>l'existant"] --> E2["2. Lire les flux observés<br/>chercher l'incident"]
+    E2 --> E3["3. Écrire les hypothèses<br/>et les justifier"]
+    E3 --> E4["4. Construire la matrice<br/>des flux cible"]
+    E4 --> E5["5. Définir le schéma<br/>d'étiquetage"]
+    E5 --> E6["6. Phase 1 : publier<br/>les Allow"]
+    E6 --> E7["7. Phase 2 : publier<br/>les Alert et observer"]
+    E7 --> E8["8. Phase 3 : passer<br/>en Block, par tiers"]
+    E7 -. "corriger la matrice" .-> E4
+    E8 -. "retour arrière :<br/>republier la révision<br/>précédente" .-> E7

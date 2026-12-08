@@ -1,0 +1,17 @@
+ID,Categorie,Source,Processus source,Destination,Processus destination,Protocole/Port,Justification,Action cible,Regle
+F01,Application,App:PortailRH + Role:Client,"msedge.exe, chrome.exe, powershell.exe",App:PortailRH + Role:Serveur,System (http.sys/IIS),TCP 80,Acces au portail web HTTP,Allow,R01
+F02,Application,App:PortailRH + Role:Client,"explorer.exe, System",App:PortailRH + Role:Serveur,System,TCP 445,Partage DocumentsRH,Allow,R02
+F03,Administration,Toute source sauf 192.0.2.120 et 192.0.2.122,"mstsc.exe, xfreerdp, Remmina",App:PortailRH,svchost.exe (TermService),TCP 3389 / UDP 3389,Administration a distance des VM,Allow,R03
+F04,Infrastructure,App:PortailRH,svchost.exe (Dnscache),DNS 192.0.2.2 et 1.1.1.1,-,UDP/TCP 53,Resolution de noms interne et Internet,Allow,R04
+F05,Infrastructure,App:PortailRH,svchost.exe (W32Time),Source NTP via la passerelle,-,UDP 123,Synchronisation horaire,Allow,R04
+F06,Infrastructure,App:PortailRH,svchost.exe (Dhcp),DHCP 192.0.2.1 et diffusion 255.255.255.255,-,UDP 68 vers 67 / reponses 67 vers 68,Obtention et renouvellement d'adresse IP,Allow,R05
+F07,Sortie Internet,App:PortailRH,"Navigateur, svchost.exe (Windows Update)",Internet via passerelle 192.0.2.1,-,TCP 80 / TCP 443,Mises a jour et acces Internet,Allow,R06
+F08,Infrastructure,App:PortailRH,"Netlogon, Kerberos, W32Time",Controleur de domaine LABDOM,-,"TCP/UDP 53, 88, 389, 464 ; TCP 135, 445, 3268, 49152-65535 ; UDP 123",Ouverture de session et strategies de domaine,Allow,R07
+F09,Guardicore,App:PortailRH (agents),Agent Guardicore,App:Guardicore + Role:Agregateur (192.0.2.131),-,TCP 443,Remontee des flux et reception de la politique,Allow (ne jamais bloquer),R08
+F10,Guardicore,App:PortailRH,"Navigateur, agent Guardicore",App:Guardicore + Role:Management (192.0.2.130),-,TCP 443,Management de la solution,Allow (ne jamais bloquer),R09
+F13-1,Infrastructure,192.0.2.229,svchost.exe (DoSvc),App:PortailRH,svchost.exe (DoSvc),TCP 7680,Windows Delivery Optimization - reception des mises a jour,Allow prioritaire,R13-1
+F13-2,Infrastructure,App:PortailRH,svchost.exe (DoSvc),192.0.2.0/24,svchost.exe (DoSvc),TCP 7680,Windows Delivery Optimization - transmission,Allow prioritaire,R13-2
+X01,Isolation,192.0.2.120 et 192.0.2.122,Tous,App:PortailRH,Tous,"Tous, y compris RDP",Absence de relation metier entre les deux perimetres,Alert puis Block,R12
+X02,Isolation,App:PortailRH + Role:Serveur,Tous,App:PortailRH + Role:Client,Tous,Tous sauf 3389,Un serveur n'initie pas de connexion vers un poste client,Alert puis Block,R11
+X03,Filtrage,Toutes les sources,Tous,App:PortailRH,Tous,"Ports non listes (135, 139, 443, 1433, 5985, 5986)",Reduction de la surface d'attaque,Alert puis Block,R11
+X04,Isolation,App:PortailRH,Tous,192.0.2.120 et 192.0.2.122,Tous,Tous,Fermeture du sens sortant vers le perimetre du binome,Block prioritaire,R15

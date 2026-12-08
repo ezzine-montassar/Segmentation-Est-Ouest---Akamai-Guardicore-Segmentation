@@ -1,0 +1,47 @@
+# --- Sorties LaTeX (sources des livrables) ---
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+
+# --- Secrets et données locales du lab ---
+# Ne JAMAIS versionner d'identifiants : les scripts attendent des
+# fichiers chiffres generes localement (DPAPI) ou des variables d'environnement.
+*.cred.xml
+*.pfx
+*.key
+*.pem
+secrets/
+.env
+.env.*
+!.env.example
+
+# --- Journaux produits par les generateurs de flux ---
+*.log
+trafic.log
+trafic_rdp.log
+lab/logs/
+
+# --- Exports Guardicore (peuvent contenir des donnees d'inventaire reelles) ---
+exports/
+*.csv.local
+
+# --- Systeme ---
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+
+# --- Editeurs ---
+.vscode/
+.idea/
+*.swp

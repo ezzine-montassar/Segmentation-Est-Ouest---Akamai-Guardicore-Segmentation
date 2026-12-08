@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+title: >-
+  Segmentation des applications pour le controle des flux Est-Ouest :
+  mise en oeuvre d'Akamai Guardicore Segmentation
+message: >-
+  Si vous reutilisez ce travail, merci de le citer comme indique ci-dessous.
+type: report
+authors:
+  - family-names: Ezzine
+    given-names: Montassar
+    affiliation: >-
+      Ecole Superieure des Communications de Tunis (SUP'COM),
+      Universite de Carthage
+abstract: >-
+  Travail de recherche et de mise en oeuvre sur la segmentation applicative
+  des flux Est-Ouest (micro-segmentation), realise dans le cadre d'une
+  collaboration entre SUP'COM et l'entreprise 6NLG. Le projet couvre les
+  fondamentaux de la segmentation (macro, micro, nano, applicative),
+  l'etude de la solution Akamai Guardicore Segmentation (architecture,
+  modules, comparatif marche), une etude de cas de conception de politique,
+  puis la construction d'un laboratoire reel et la mise en oeuvre d'une
+  politique de segmentation complete, de l'observation au blocage.
+keywords:
+  - micro-segmentation
+  - nano-segmentation
+  - Zero Trust
+  - flux Est-Ouest
+  - mouvement lateral
+  - Akamai Guardicore Segmentation
+  - moindre privilege
+  - ring-fencing
+license: CC-BY-NC-SA-4.0
+date-released: '2026-11-30'

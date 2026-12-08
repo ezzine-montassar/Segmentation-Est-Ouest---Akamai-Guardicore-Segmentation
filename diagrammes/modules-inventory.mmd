@@ -1,0 +1,13 @@
+flowchart LR
+    subgraph DC["DATA CENTER"]
+        A["Assets"]
+        B["Agents"]
+        C["Assets Log"]
+        D["K8s Clusters"]
+    end
+    subgraph LB["LABELS"]
+        E["Labels"]
+        F["Label Groups"]
+        G["Labels Log"]
+    end
+    E -- "étiquette" --> A

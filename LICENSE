@@ -1,0 +1,69 @@
+Ce depot combine deux natures de contenu, soumises a deux licences distinctes.
+
+================================================================================
+1. DOCUMENTATION, RAPPORTS ET LIVRABLES (dossiers docs/, livrables/, lab/*.md,
+   diagrammes/, et tout fichier .md ou .pdf du depot)
+================================================================================
+
+Creative Commons Attribution - Pas d'Utilisation Commerciale -
+Partage dans les Memes Conditions 4.0 International (CC BY-NC-SA 4.0)
+
+Copyright (c) 2026 Montassar EZZINE
+
+Vous etes autorise a :
+  - Partager : copier, distribuer et communiquer le materiel par tous moyens
+    et sous tous formats ;
+  - Adapter : remixer, transformer et creer a partir du materiel.
+
+Selon les conditions suivantes :
+  - Attribution : vous devez crediter l'oeuvre, integrer un lien vers la
+    licence et indiquer si des modifications ont ete effectuees ;
+  - Pas d'Utilisation Commerciale : vous n'etes pas autorise a faire un usage
+    commercial de cette oeuvre, de tout ou partie du materiel la composant ;
+  - Partage dans les Memes Conditions : dans le cas ou vous effectuez un remix,
+    que vous transformez, ou creez a partir du materiel composant l'oeuvre
+    originale, vous devez diffuser l'oeuvre modifiee dans les memes conditions.
+
+Texte complet de la licence :
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.fr
+
+================================================================================
+2. CODE ET SCRIPTS (dossiers lab/scripts/ et tools/)
+================================================================================
+
+Licence MIT
+
+Copyright (c) 2026 Montassar EZZINE
+
+Permission est accordee, a titre gratuit, a toute personne obtenant une copie
+de ce logiciel et des fichiers de documentation associes (le "Logiciel"), de
+commercialiser le Logiciel sans restriction, notamment les droits d'utiliser,
+de copier, de modifier, de fusionner, de publier, de distribuer, de
+sous-licencier et / ou de vendre des copies du Logiciel, ainsi que d'autoriser
+les personnes auxquelles le Logiciel est fourni a le faire, sous reserve des
+conditions suivantes :
+
+L'avis de droit d'auteur ci-dessus et le present avis d'autorisation doivent
+etre inclus dans toutes copies ou parties substantielles du Logiciel.
+
+LE LOGICIEL EST FOURNI "TEL QUEL", SANS GARANTIE D'AUCUNE SORTE, EXPLICITE OU
+IMPLICITE, NOTAMMENT SANS GARANTIE DE QUALITE MARCHANDE, D'ADEQUATION A UN
+USAGE PARTICULIER ET D'ABSENCE DE CONTREFACON. EN AUCUN CAS, LES AUTEURS OU
+TITULAIRES DU DROIT D'AUTEUR NE SERONT RESPONSABLES DE TOUT DOMMAGE,
+RECLAMATION OU AUTRE RESPONSABILITE, QUE CE SOIT DANS LE CADRE D'UN CONTRAT,
+D'UN DELIT OU AUTRE, EN PROVENANCE DE, CONSECUTIF A OU EN RELATION AVEC LE
+LOGICIEL OU SON UTILISATION, OU AVEC D'AUTRES ELEMENTS DU LOGICIEL.
+
+================================================================================
+3. MARQUES ET DOCUMENTS TIERS
+================================================================================
+
+"Akamai", "Akamai Guardicore Segmentation", "Guardicore", "Centra", ainsi que
+les autres marques citees (Illumio, Cisco, VMware, Broadcom, ColorTokens,
+Zero Networks, Microsoft, ServiceNow, etc.) appartiennent a leurs proprietaires
+respectifs. Ce depot n'est pas affilie a ces editeurs et n'est pas approuve
+par eux.
+
+Les extraits de documentation editeur cites dans les livrables le sont a des
+fins d'etude et de citation academique ; les documents originaux restent la
+propriete de leurs auteurs et ne sont pas redistribues dans ce depot.

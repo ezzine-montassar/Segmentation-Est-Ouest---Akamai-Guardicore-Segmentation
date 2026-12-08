@@ -1,0 +1,18 @@
+# Normalisation des fins de ligne
+* text=auto eol=lf
+
+# Scripts Windows : CRLF obligatoire pour PowerShell/CMD
+*.ps1  text eol=crlf
+*.psm1 text eol=crlf
+*.cmd  text eol=crlf
+*.bat  text eol=crlf
+*.asp  text eol=crlf
+*.sql  text eol=crlf
+
+# Scripts Unix
+*.sh   text eol=lf
+
+# Binaires
+*.pdf  binary
+*.png  binary
+*.jpg  binary

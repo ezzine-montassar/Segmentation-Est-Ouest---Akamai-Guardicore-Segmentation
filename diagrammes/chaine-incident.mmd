@@ -1,0 +1,6 @@
+flowchart LR
+    I["Internet<br/>2 314 adresses"] -- "F03 : force brute SSH<br/>(règle R2 de 2021)" --> W["SRV-WEB-01<br/>DMZ, exposé"]
+    W -- "F12 : identifiants<br/>de la base présents" --> CRED["check_db.py"]
+    W -- "F13 : balayage J9<br/>02h14 → 02h31" --> SCAN["VLAN 20 entier<br/>22 / 445 / 3389 / 5432"]
+    SCAN -- "27 connexions abouties<br/>dont 9 vers 5432" --> D["SRV-DB-01<br/>120 000 clients"]
+    D -- "F23 : chaque nuit<br/>03h12 depuis J9" --> X["192.0.2.45<br/>exfiltration probable"]

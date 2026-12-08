@@ -1,0 +1,10 @@
+flowchart LR
+    subgraph P["Producteurs d'événements"]
+        TP["THREAT PREVENTION<br/>Reputation Policy<br/>Reputation Log"]
+        DE["DECEPTION<br/>Deception Policy<br/>Deception Log"]
+        DT["DETECTION<br/>Detectors"]
+    end
+    INC["INVESTIGATION<br/>Incidents<br/><i>point de convergence</i>"]
+    TP --> INC
+    DE --> INC
+    DT --> INC

@@ -1,0 +1,37 @@
+flowchart TB
+    INET(["Internet"])
+    GW["Passerelle / DHCP<br/>192.0.2.1"]
+    DNS["DNS interne<br/>192.0.2.2"]
+
+    subgraph GC["Infrastructure Guardicore"]
+        CEN["Centra — management<br/>192.0.2.130<br/>App:Guardicore · Role:Management"]
+        AGG["Agrégateur<br/>192.0.2.131<br/>App:Guardicore · Role:Agregateur"]
+    end
+
+    subgraph P1["Périmètre App:PortailRH"]
+        CL["cl-rh01<br/>192.0.2.119<br/>Env:Lab · Role:Client"]
+        SRV["srv-rh01<br/>192.0.2.121<br/>Env:Lab · Role:Serveur"]
+    end
+
+    subgraph P2["Périmètre du binôme — boîtes noires"]
+        CLA["cl-tiers<br/>192.0.2.120"]
+        SRVA["srv-tiers<br/>192.0.2.122"]
+    end
+
+    PARROT["Hôte d'administration<br/>Parrot Linux"]
+
+    CL -- "F01 TCP 80<br/>F02 TCP 445" --> SRV
+    PARROT -- "F03 RDP 3389" --> SRV
+    PARROT -- "F03 RDP 3389" --> CL
+    CL --> AGG
+    SRV --> AGG
+    AGG --> CEN
+    CL -. "F10 TCP 443" .-> CEN
+    SRV -. "F10 TCP 443" .-> CEN
+    CL --> GW
+    SRV --> GW
+    GW --> INET
+    CL --> DNS
+    SRV --> DNS
+    CL -. "X01 bloqué dans les deux sens" .-x CLA
+    SRV -. "X01 bloqué" .-x SRVA

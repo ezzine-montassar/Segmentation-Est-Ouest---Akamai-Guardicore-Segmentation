@@ -1,0 +1,23 @@
+flowchart TB
+    subgraph CHARGES["Charges de travail"]
+        A1["Agent<br/>(Windows / Linux / macOS)"]
+        A2["Agent<br/>(conteneurs, via CNI)"]
+    end
+    subgraph SANSAGENT["Actifs sans agent"]
+        S1["IoT / OT / IoMT<br/>imprimantes, automates"]
+        S2["Services PaaS,<br/>journaux de flux cloud"]
+    end
+    AGG["Agrégateur<br/>relais et répartition de charge"]
+    COL["Collecteur ESC<br/>visibilité sans agent"]
+    CEN["Centra — serveur de gestion<br/>inventaire · cartes · politiques"]
+    DEC["Serveur de leurres<br/>(Deception)"]
+
+    A1 --> AGG
+    A2 --> AGG
+    S1 --> COL
+    S2 --> COL
+    AGG --> CEN
+    COL --> CEN
+    A1 -. "sessions bloquées / échouées" .-> DEC
+    DEC --> CEN
+    CEN == "politique poussée vers les agents" ==> A1

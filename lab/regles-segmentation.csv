@@ -1,0 +1,17 @@
+Regle,Nom,Source,Destination,Ports,Action,Phase,Flux couvert,Justification
+R01,Acces au portail web PortailRH (HTTP),App:PortailRH + Role:Client,App:PortailRH + Role:Serveur,TCP 80,Override Allow,1,F01,Consultation de l'annuaire RH par les employes
+R02,Acces au partage de fichiers DocumentsRH (SMB),App:PortailRH + Role:Client,App:PortailRH + Role:Serveur,TCP 445,Override Allow,1,F02,Depot et consultation des documents RH
+R03,Administration RDP des machines du perimetre,Any (dont hote Parrot et cl-rh01),App:PortailRH,TCP 3389 / UDP 3389,Allow (non prioritaire),1,F03,"Administration a distance ; non prioritaire volontairement, pour que R12 l'emporte"
+R04,Resolution de noms (DNS) et synchronisation horaire (NTP),App:PortailRH,"DNS 192.0.2.2 et 1.1.1.1 ; source NTP","UDP/TCP 53 ; UDP 123",Override Allow,1,"F04, F05",Fonctionnement reseau de base
+R05,Adressage dynamique (DHCP),App:PortailRH (et retour),"DHCP 192.0.2.1 ; diffusion 255.255.255.255","UDP 67 ; UDP 68",Override Allow,1,F06,Obtention et renouvellement des adresses IP (bidirectionnel)
+R06,Acces a Internet via la passerelle,App:PortailRH,Internet (hors 192.0.2.0/24),"TCP 80 ; TCP 443",Override Allow,1,F07,Mises a jour Windows et acces Internet
+R07,Authentification dans le domaine LABDOM,App:PortailRH,Controleur de domaine LABDOM,"TCP/UDP 53, 88, 389, 464 ; TCP 135, 445, 3268, 49152-65535 ; UDP 123",Override Allow,1,F08,Comptes de domaine : sans ces flux l'ouverture de session peut echouer
+R08,Communication des agents avec l'agregateur,Env:Lab (tous les agents),App:Guardicore + Role:Agregateur,TCP 443,Override Allow,1,F09,Remontee des flux et reception de la politique - NE JAMAIS BLOQUER (regle commune au binome)
+R09,Acces au serveur de management Centra,App:PortailRH,App:Guardicore + Role:Management,TCP 443,Override Allow,1,F10,Management de la solution - NE JAMAIS BLOQUER
+R10,Surveillance du perimetre,Any,App:PortailRH,Tous,Alert,2,-,Chaque alerte revele un flux oublie dans la matrice ou un flux illegitime
+R11,Barriere de protection (ring-fence) du perimetre,Any,App:PortailRH,Tous sauf TCP/UDP 3389,Block,3,"X02, X03",Remplace R10 ; bloque serveur vers client et tous les ports non autorises
+R12,Isolation vis-a-vis des machines du binome,192.0.2.120 et 192.0.2.122,App:PortailRH,"Tous, y compris TCP/UDP 3389",Override Block,3,X01,Aucune relation metier ; bloque le mouvement lateral par SMB et RDP
+R13-1,Windows Delivery Optimization - reception,192.0.2.229,App:PortailRH,TCP 7680,Override Allow,2,F13-1,Ajoutee apres observation : distribution pair-a-pair des mises a jour Windows
+R13-2,Windows Delivery Optimization - transmission,App:PortailRH,192.0.2.0/24,TCP 7680,Override Allow,2,F13-2,Ajoutee apres observation : sens sortant du meme service
+R14,Alerte sur le trafic RDP depuis les machines du binome,192.0.2.120 et 192.0.2.122,App:PortailRH,TCP 3389,Override Alert,2,X01,Detecter et identifier les tentatives RDP avant de les bloquer (devient R12)
+R15,Blocage des flux sortants vers les machines du binome,App:PortailRH,192.0.2.120 et 192.0.2.122,Tous,Override Block,3,X04,Ajoutee apres test : R12 ne bloquait que le sens entrant
